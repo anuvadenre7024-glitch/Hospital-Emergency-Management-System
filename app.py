@@ -1,6 +1,4 @@
 
-
-
 # HOSPITAL EMERGENCY MANAGEMENT SYSTEM
 
 from patient import register_patient
@@ -84,3 +82,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+

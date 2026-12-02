@@ -1,28 +1,40 @@
 
-# Patient Search using Hash Map
+# PATIENT SEARCH USING HASH MAP
 
 patient_records = {}
 
-def add_patient(patient_id, name, age):
-    patient_records[patient_id] = {
-        "name": name,
-        "age": age
-    }
-    print("Patient saved successfully!")
+
+def save_patient(patient):
+    patient_id = patient["id"]
+
+    patient_records[patient_id] = patient
+
+    print("Patient record saved successfully!")
 
 
 def search_patient(patient_id):
+    print("\n--- Patient Search Results ---")
+
     if patient_id in patient_records:
-        print("\nPatient Found!")
-        print("ID:", patient_id)
-        print("Name:", patient_records[patient_id]["name"])
-        print("Age:", patient_records[patient_id]["age"])
+        patient = patient_records[patient_id]
+
+        print("Patient Found!")
+        print("Patient ID:", patient["id"])
+        print("Name:", patient["name"])
+        print("Age:", patient["age"])
+        print("Condition:", patient["condition"])
+
     else:
         print("Patient not found!")
 
 
-# Example records
-add_patient("P101", "Rahul", 25)
-add_patient("P102", "Priya", 30)
+def show_all_patients():
+    print("\n--- All Patient Records ---")
 
-search_patient("P101")
+    if not patient_records:
+        print("No patient records available.")
+        return
+
+    for patient_id, patient in patient_records.items():
+        print(patient_id, "-", patient["name"])
+

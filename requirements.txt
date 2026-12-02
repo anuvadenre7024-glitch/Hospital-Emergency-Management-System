@@ -1,0 +1,5 @@
+
+# Hospital Emergency Management System
+
+# No external Python packages required yet.
+# The project currently uses Python standard libraries.

@@ -1,5 +1,5 @@
 
-# Patient Linked List
+# PATIENT RECORDS USING LINKED LIST
 
 class Node:
     def __init__(self, patient_id, name):
@@ -25,23 +25,25 @@ class PatientLinkedList:
 
             current.next = new_node
 
-        print("Patient added successfully!")
+        print("Patient added to linked list successfully!")
 
     def display_patients(self):
         current = self.head
 
-        print("\n--- Patient Records ---")
+        print("\n--- Linked List Patient Records ---")
+
+        if current is None:
+            print("No patient records available.")
+            return
 
         while current is not None:
-            print(current.patient_id, current.name)
+            print("Patient ID:", current.patient_id)
+            print("Patient Name:", current.name)
+            print("----------------------")
+
             current = current.next
 
 
-# Example
+# Create linked list object
 records = PatientLinkedList()
 
-records.add_patient("P101", "Rahul")
-records.add_patient("P102", "Aman")
-records.add_patient("P103", "Priya")
-
-records.display_patients()

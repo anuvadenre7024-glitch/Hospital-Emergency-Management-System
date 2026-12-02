@@ -5,6 +5,7 @@ from patient import register_patient
 from priority_queue import add_patient, show_waiting_list, treat_next_patient
 from doctor import show_doctors, assign_doctor, release_doctor
 from waiting_queue import add_to_queue, show_queue, treat_next_patient as treat_normal_patient
+from patient_search import save_patient, search_patient, show_all_patients
 
 
 def main():
@@ -22,12 +23,17 @@ def main():
         print("8. Add Normal Patient")
         print("9. Show Normal Waiting Queue")
         print("10. Treat Next Normal Patient")
-        print("11. Exit")
+        print("11. Search Patient")
+        print("12. Show All Patients")
+        print("13. Exit")
 
         choice = input("\nEnter your choice: ")
 
         if choice == "1":
-            register_patient()
+            patient = register_patient()
+
+            if patient:
+                save_patient(patient)
 
         elif choice == "2":
             patient_id = input("Enter Patient ID: ")
@@ -73,6 +79,13 @@ def main():
             treat_normal_patient()
 
         elif choice == "11":
+            patient_id = input("Enter Patient ID to search: ")
+            search_patient(patient_id)
+
+        elif choice == "12":
+            show_all_patients()
+
+        elif choice == "13":
             print("Thank you for using our system!")
             break
 
@@ -82,5 +95,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-
 

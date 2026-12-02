@@ -6,6 +6,11 @@ from priority_queue import add_patient, show_waiting_list, treat_next_patient
 from doctor import show_doctors, assign_doctor, release_doctor
 from waiting_queue import add_to_queue, show_queue, treat_next_patient as treat_normal_patient
 from patient_search import save_patient, search_patient, show_all_patients
+from linked_list import PatientLinkedList
+
+
+# Create linked list
+records = PatientLinkedList()
 
 
 def main():
@@ -25,7 +30,8 @@ def main():
         print("10. Treat Next Normal Patient")
         print("11. Search Patient")
         print("12. Show All Patients")
-        print("13. Exit")
+        print("13. Show Linked List Records")
+        print("14. Exit")
 
         choice = input("\nEnter your choice: ")
 
@@ -34,6 +40,7 @@ def main():
 
             if patient:
                 save_patient(patient)
+                records.add_patient(patient["id"], patient["name"])
 
         elif choice == "2":
             patient_id = input("Enter Patient ID: ")
@@ -86,6 +93,9 @@ def main():
             show_all_patients()
 
         elif choice == "13":
+            records.display_patients()
+
+        elif choice == "14":
             print("Thank you for using our system!")
             break
 
